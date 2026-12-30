@@ -24,10 +24,13 @@ The `plan-check` workflow plans the change, and Aegis blocks it:
 > Decided by: `plan-no-db-deletes`
 > - max_matching: 1 delete/replace > 0
 
-**A red ❌ on the check is the demo working:** Aegis blocked the change, and because the check
-fails, a branch rule requiring it keeps the PR from being merged (see the open
-[example PR](https://github.com/moneytool/aegis-devops-demo/pull/1)). Change something
-harmless instead, such as adding another `aws_s3_bucket`, and the same check passes.
+**A red ❌ on the check is the demo working:** Aegis blocked the change, and a branch rule can
+require the check so that a blocked PR is not merged. To see it without forking, look at the
+[open example PR](https://github.com/moneytool/aegis-devops-demo/pulls?q=is%3Apr+is%3Aopen+head%3Aexample%2Fremove-orders-database).
+Change something harmless instead, such as adding another `aws_s3_bucket`, and the same check
+passes.
+
+Maintainers: the example PR is meant to stay open and must never be merged.
 
 ## How it works
 
